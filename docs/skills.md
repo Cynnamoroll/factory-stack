@@ -41,7 +41,7 @@ Use Droid's `/review` for a routine diff review and `simplify` for code quality 
 | [`watch-pr`](../plugins/factory-stack/skills/watch-pr/SKILL.md) · Slash only | Watch an open PR or stack until it is merge-ready, waking on CI and review changes. |
 | [`session-recap`](../plugins/factory-stack/skills/session-recap/SKILL.md) · Slash only | Recap prior work, current status, and decisions waiting on the user. Use `session-navigation` to find or resume sessions. |
 
-`ship-pr` and `watch-pr` need an authenticated `gh` CLI. Skills that spawn `droid exec` may need `FACTORY_API_KEY` in the shell if the run cannot authenticate.
+`ship-pr` and `watch-pr` need an authenticated `gh` CLI.
 
 ## Write and refine prompts
 

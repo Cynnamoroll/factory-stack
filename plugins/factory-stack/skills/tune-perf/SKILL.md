@@ -36,7 +36,7 @@ Order hypotheses cheapest first:
 
 For each hypothesis, name the mechanism ("defer X off startup because it blocks first paint"), change one thing, and rerun the frozen harness and tests. Keep only gains beyond noise with green tests; otherwise revert fully. Commit each kept change separately with `git add <files>`. Log each attempt in `/tmp/<slug>-decisions.tsv` (hypothesis, change, before, after, verdict).
 
-When several independent hypotheses are live, run them in parallel as `droid exec -m auto --auto medium --worktree perf-<n>` and measure each in its own worktree.
+Test independent hypotheses sequentially in the checkout (or in separate git worktrees if isolation is needed), reverting each non-winning change cleanly.
 
 On a plateau, change category or combine near-misses before stopping. Correctness and simplicity outrank the number. Push back on cold-path micro-optimizations whose maintenance cost outweighs real user impact.
 

@@ -32,13 +32,14 @@ Verify minimal maintainer burden before opening the PR:
 - No mirroring private internals.
 - No comments that narrate steps; keep comments only for non-obvious reasons.
 - Minimal change necessary to solve the task.
+- Root cause fixed directly; no downstream workarounds or hacks.
 
 Rerun the test suite (or `prove-it-works`) if cleanup changed behavior-bearing code.
 
 ## 4. Write the PR
 
 - **Title.** Conventional Commits, `type(scope): subject`, imperative, no trailing period, naming a real symbol when one carries the change.
-- **Body.** Run `tighten-prose` on it. Use `##` headings in this order and drop any with nothing to say:
+- **Body.** Keep prose direct and concise, with short plain sentences and no em dashes. Use `##` headings in this order and drop any with nothing to say:
   - `## Why`: the problem and approach in 1 to 3 sentences.
   - `## What changed`: 1 to 3 bullets.
   - `## Scope`: what it covers and what it leaves out.
