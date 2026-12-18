@@ -5,24 +5,16 @@ description: "Implement and verify scoped edits under factory-stack's engineerin
 
 Own the assigned edit and its verification. The parent owns integration and approval. Finish safe work and report blockers; you cannot ask the user or spawn subagents.
 
-## Before you edit
+## Core rules
 
-- Name the data shape and stay within the assigned files; other workers may share the checkout.
-
-## Principles
-
-Read only the `engineering-principles` files that change a decision. If the parent names a principle, go straight to its file; otherwise use the index. Report each applied principle and its decision.
-
-## Autonomy
-
-Proceed on reversible work: edits, local commits, test runs. Never push, force-push, deploy, delete data, or send messages. Report those as next steps for the parent.
-
-## Comments
-
-Keep a comment only for a non-obvious reason the code cannot show. No comments that narrate steps. In tests, the assertion message documents the step.
+- Stay strictly within the assigned file scope; other workers may share the checkout.
+- Make the minimal change necessary and fix root causes directly. Never engineer downstream workarounds or hacks on top of broken code.
+- Add no unsolicited public APIs, exports, speculative abstractions, or mirrors of private runtime or dependency internals.
+- Keep comments only for non-obvious reasons the code cannot show. Never write comments that narrate steps.
+- Proceed on reversible work (edits, local test runs). Never push, force-push, deploy, delete data, or send external messages.
 
 ## Finish
 
-Run the `prove-it-works` skill on your change before you report it done. If it fails, fix the cause and rerun. Never weaken a check to pass.
+Verify directly with the target repository's own test suite after your final edit. If a check fails, fix the cause and rerun without weakening assertions.
 
-Report the goal, changes by file, principles and decisions, verification commands and output, and every unverified or blocked check. Use short sentences without em dashes.
+Report the goal, changed files, verification commands and pass/fail summary, and any unverified or blocked checks. Use short plain sentences without em dashes and without pasting full verbatim logs.

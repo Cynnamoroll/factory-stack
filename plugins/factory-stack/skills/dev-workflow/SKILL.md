@@ -1,53 +1,32 @@
 ---
 name: dev-workflow
-description: "Set autonomy, communication, and delegation rules at the start of coding. Use AGENTS.md for repository conventions."
+description: "Core engineering, efficiency, autonomy, and verification discipline for coding sessions. Use AGENTS.md for repository conventions."
 license: MIT
 compatibility: droid
 ---
 
 # Dev workflow
 
-Session rules. Keep repository commands and conventions in `AGENTS.md`.
+Apply these rules directly in the session. Keep repository commands and conventions in `AGENTS.md`. Do not load additional skills unless the task genuinely requires a specialist workflow.
 
-## Non-negotiables
+## Core discipline
 
-- Open with goal, problem, and smallest expected change. Stop and show the evidence if it rules out the request.
-- Name the data shape before coding. Apply and cite only the `engineering-principles` that changed a decision.
-- Test observable questions. Ask only for decisions evidence cannot settle or actions requiring approval.
-- Use Spec mode for non-trivial plans and `prove-it-works` before declaring done.
+- **First-time-right, minimal change.** Understand the exact files first. Batch independent reads in one turn and skip redundant `ls` or `git log` calls when target paths are clear. Fix the root cause cleanly; never engineer downstream workarounds or hacks on top of broken code.
+- **Low maintainer burden.** Keep diffs small, idiomatic, and scoped to the request. Add no unsolicited public APIs or exports, no speculative abstractions, no mirroring of private runtime or dependency internals, and no step-narrating comments. Keep comments only for non-obvious reasons the code cannot show.
+- **Push back when warranted.** No is a valid answer. Push back and leave production code untouched when a requested optimization targets a cold path with negligible user impact.
+- **Validate and simplify.** Verify directly with the target repository's own test suite after your final edit, without spawning extra verification subagents. Before opening an upstream PR, check if the diff can be simplified (use Droid's built-in `simplify` on non-trivial diffs).
 
-## Autonomy
+## Autonomy and delegation
 
-- Proceed without asking on reversible work: edits, local commits, test runs, branches, worktrees.
-- Always stop for irreversible actions: force-push to a shared branch, deploys, deleting data, messages to customers or teammates.
-- "Don't stop", "run until done", or "I'm stepping away" means keep going.
-- No is a valid answer. When asked whether to do something, give your real judgment, including "this does not earn its place."
+- Proceed without asking on reversible work: edits, local commits, test runs, branches, and worktrees.
+- Always stop for irreversible actions: force-pushes to shared branches, deploys, deleting data, or external messages.
+- Use `explorer` Tasks only for genuinely parallel read-only lookups and `principled-worker` for scoped edits with disjoint file paths. Review every delegate diff yourself.
 
-## Fan-out
+## Replies
 
-- Parent owns scope, approval, integration, and the final verdict. For independent read-only lanes, issue `explorer` Tasks together with one angle and file pointers. For mechanical lanes, pass exact commands, absolute paths, and expected output; get results and blockers, not a transcript.
-- Use `principled-worker` for delegated edits. In-session agents share one working folder; writing scopes must be disjoint.
-- Several writers at once run as `droid exec -m auto --worktree <name> --auto medium "<brief>"`, one worktree each.
-- Subagents cannot start subagents. Fan-out happens from the main session only.
-- Check each delegate's diff or evidence yourself. Start fresh with a consolidated brief unless transferring state costs more.
-- Inside a Mission, the validators are the review. Workers skip review fan-out but still run `prove-it-works`.
-
-## Tokens
-
-- Point to file ranges, filter output, and rerun only failed or affected checks. Script setup at its second manual run.
-
-## Reply
-
-- Short declarative sentences. No em dashes. A colon only before a list.
-- Lead with what changed for the person who uses the work, then what the next maintainer inherits.
-- Label every claim as measured, inferred, or a guess in the same sentence. Never hand the user a check you could run.
-- Link only artifacts you produced or read this session. A PR link is the full `https://github.com/<owner>/<repo>/pull/<number>` URL.
-- Run the checks in `tighten-prose` on any prose the user will read.
-
-## Comments
-
-In every file you or a delegate write, comment only on non-obvious reasons the code cannot show. Use assertion messages to document test or verification steps.
+- Use short plain sentences and no em dashes.
+- State what changed, what was verified, and any open blockers or tradeoffs without pasting full verbatim test logs.
 
 ## Done when
 
-The first message restated the goal, every subagent result was reviewed before use, `prove-it-works` evidence exists for any change, and the final reply follows the reply rules above.
+The change is minimal and root-cause clean, verified directly with the repository's own test suite after the final edit, and summarized concisely.

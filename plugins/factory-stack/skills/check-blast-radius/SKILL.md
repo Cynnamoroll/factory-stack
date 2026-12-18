@@ -3,6 +3,7 @@ name: check-blast-radius
 description: "Find and reproduce breakage outside the diff. Use /review for routine diff review."
 license: MIT
 compatibility: droid
+disable-model-invocation: true
 ---
 
 # Check blast radius

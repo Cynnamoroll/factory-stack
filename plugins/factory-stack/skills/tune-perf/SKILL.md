@@ -3,6 +3,7 @@ name: tune-perf
 description: "Measure and fix a slowdown, regression, or metric target. Use vet-measurement to assess a number without changing the system."
 license: MIT
 compatibility: droid
+disable-model-invocation: true
 ---
 
 # Tune perf
@@ -15,11 +16,11 @@ Pick a reproducing workload, one metric, improvement direction, and a stop predi
 
 ## 2. Build and vet the harness
 
-Write one repeatable command that prints the metric (median of N runs), an error count, and a count of work done. Confirm it separates the slow case from an easy case. Run `vet-measurement` on the baseline, then freeze the harness. Record the baseline and a green run of the tests that must keep passing.
+Write one repeatable command that prints the metric (median of N runs), an error count, and a count of work done. Confirm it separates the slow case from an easy case and is not noise-bound (check machine load, error count, and work count), then freeze the harness. Record the baseline and a green run of the tests that must keep passing.
 
 ## 3. Find the limiter
 
-Profile a run you do not report. For live processes and captured traces, follow [references/perf-forensics.md](references/perf-forensics.md). Map the hot spot to source. Run `explain-how` on that code if it is unfamiliar.
+Profile a run you do not report. For live processes and captured traces, follow [references/perf-forensics.md](references/perf-forensics.md). Map the hot spot to source and inspect it directly.
 
 ## 4. Loop
 
@@ -37,11 +38,11 @@ For each hypothesis, name the mechanism ("defer X off startup because it blocks 
 
 When several independent hypotheses are live, run them in parallel as `droid exec -m auto --auto medium --worktree perf-<n>` and measure each in its own worktree.
 
-On a plateau, change category or combine near-misses before stopping. Correctness and simplicity outrank the number.
+On a plateau, change category or combine near-misses before stopping. Correctness and simplicity outrank the number. Push back on cold-path micro-optimizations whose maintenance cost outweighs real user impact.
 
 ## 5. Stop
 
-Stop when the predicate is met or the remaining ideas cost more than they would gain. Never relax the predicate to meet it. Run `vet-measurement` on the final number.
+Stop when the predicate is met or the remaining ideas cost more than they would gain. Never relax the predicate to meet it. Verify the final number against the frozen harness with run count, range, and limiter.
 
 ## Done when
 

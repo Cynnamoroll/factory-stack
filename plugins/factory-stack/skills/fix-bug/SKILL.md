@@ -1,26 +1,22 @@
 ---
 name: fix-bug
-description: "Reproduce a defect, fix its root cause, and rerun the repro. Use tune-perf for performance regressions."
+description: "Reproduce a defect, fix its root cause with a focused regression test, and verify with the repository test suite."
 license: MIT
 compatibility: droid
 ---
 
 # Fix bug
 
-Ship only changes supported by runtime evidence. Revert changes when evidence refutes their hypothesis.
+Confirm the defect with evidence, fix the root cause cleanly, and verify directly with the repository's own test suite.
 
 ## Steps
 
-1. **Reproduce it yourself.** Pick the surface using `prove-it-works` → Pick the surface. If the symptom does not appear, recreate the trigger, tighten the conditions, or add logging. Save the repro command. If the target is unreachable, name the blocker before asking for help.
-2. **Binary-search the cause.** List candidate hypotheses. Seed them with `explain-how` on the subsystem and `explain-why` for regression history (`git log -S`, `git bisect` when a known-good commit exists). Each pass, take the split that rules out the most, get runtime evidence, and eliminate. When state is unclear, instrument and read it as the code runs. Do not guess. Confirm the surviving mechanism with evidence before planning the fix. For a long hunt, schedule wakes with the `loop_create` tool (`/loop`) and cancel them with `loop_cancel` when done.
-3. **Fix the root cause.** Fix the first place the system went wrong, not where the symptom surfaced (`engineering-principles`, fix-root-causes). Check for the same fault elsewhere. For a fix that crosses a function boundary, plan it in Spec mode. Delegate the edit to one `principled-worker` Task with exact file scope, or make it yourself. Review the diff.
-4. **Verify on the same surface.** Run `prove-it-works` with the saved repro. Require a pass, not an inconclusive or wrong-surface result.
-5. **Order the commits.** When the bug has a cheap local test, follow `test-first` so the failing test lands before the fix.
-
-## When validation fails
-
-If the repro fails, revert the fix and return to step 2. Test the premise shared by failed fixes (`engineering-principles`, attack-the-premise) before another.
+1. **Read affected files together.** Batch reads of the relevant source and test files in one turn before running exploratory commands.
+2. **Reproduce and confirm the cause.** Run the failing test or minimal repro command to confirm the defect and trace it to the first place the system goes wrong. Do not guess.
+3. **Fix the root cause.** Make the minimal change necessary at the root cause. Never engineer a downstream workaround or hack on top of broken code, and check for the same fault nearby.
+4. **Add a focused regression test.** Cover the fixed behavior in the repository's existing test suite, asserting observable outcomes rather than internals.
+5. **Verify after the final edit.** Run the repository's own test suite after your last change. If a check fails, fix the cause and rerun without weakening assertions.
 
 ## Done when
 
-The reply states what was broken, the root cause with its evidence, the fix, and the repro output failing before and passing after, pasted verbatim.
+Summarize the root cause, the minimal fix, the regression test added, and the test command and pass/fail summary concisely. Do not paste huge verbatim test logs or make extra commits unless asked.

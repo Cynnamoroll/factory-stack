@@ -3,6 +3,7 @@ name: vet-measurement
 description: "Check whether a measurement supports a decision. Use tune-perf to improve performance or eval-runs for skill evaluations."
 license: MIT
 compatibility: droid
+disable-model-invocation: true
 ---
 
 # Vet measurement

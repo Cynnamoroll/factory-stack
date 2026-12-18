@@ -23,7 +23,7 @@ Start a new Droid session and run `/skills`. Use `--scope project` to install fo
 | Verify a change with real execution | `/prove-it-works saving a draft survives reload` |
 | Open a verified pull request | `/ship-pr` |
 
-Droid can also pick most skills from a natural-language request. See the [full skill catalog](docs/skills.md) for every skill, optional tools, and which commands require explicit invocation.
+Droid picks core workflow skills automatically from natural-language requests, while specialist skills are invoked with `/skill-name`. See the [full skill catalog](docs/skills.md) for all 17 skills, optional tools, and invocation modes.
 
 ## Update
 

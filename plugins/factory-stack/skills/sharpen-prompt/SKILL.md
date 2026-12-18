@@ -3,6 +3,7 @@ name: sharpen-prompt
 description: "Deepen a vague prompt without expanding scope before Spec mode or a Mission."
 license: MIT
 compatibility: droid
+disable-model-invocation: true
 ---
 
 # Sharpen prompt

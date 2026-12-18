@@ -3,6 +3,7 @@ name: session-recap
 description: "Recap prior work, current status, and decisions still waiting on the user. To list, search, or resume sessions, use session-navigation."
 license: MIT
 compatibility: droid
+disable-model-invocation: true
 allowed-tools:
   - Read
   - Grep

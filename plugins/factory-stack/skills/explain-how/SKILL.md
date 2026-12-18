@@ -3,6 +3,7 @@ name: explain-how
 description: "Explain how current code works, with citations. Use explain-why for history or rationale."
 license: MIT
 compatibility: droid
+disable-model-invocation: true
 allowed-tools:
   - Read
   - Grep

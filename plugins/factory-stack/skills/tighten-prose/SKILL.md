@@ -3,6 +3,7 @@ name: tighten-prose
 description: "Cut filler and stock phrasing from docs, PRs, commits, or comments. Use simplify for code."
 license: MIT
 compatibility: droid
+disable-model-invocation: true
 ---
 
 # Tighten prose

@@ -1,45 +1,27 @@
 ---
 name: build-feature
-description: "Design, build, and verify features, prototypes, or visual-parity changes. Use Spec mode alone for plans and refactoring-playbook for large migrations."
+description: "Design, implement, and verify a feature or behavioral change cleanly using the repository's own conventions and test suite."
 license: MIT
 compatibility: droid
 ---
 
 # Build feature
 
-Own the design and review. Delegate implementation.
+Keep the design minimal, idiomatic, and directly verified.
 
-## 1. Ground and design
+## Steps
 
-1. Run `explain-how` on the affected subsystem.
-2. Enter Spec mode. Write the caller's view first (the call sites or user steps), then the data shape and its organizing structure (`engineering-principles`, model-the-domain), then the plan. Screen the shape against [references/design-red-flags.md](references/design-red-flags.md). For a contested or cross-cutting design, write the rationale with [references/rationale-template.md](references/rationale-template.md). Exit Spec mode for approval.
-
-## 2. Plan the work
-
-Write four todo items, marking any inapplicable item `n/a: <reason>`.
-
-- **Blocking first steps.** What must land before anything else.
-- **Independent workstreams.** Disjoint files or layers that can run in parallel.
-- **Shared state.** Split shared write targets. Serialize only real invariants.
-- **Smallest decomposition.** If one worker is best, say why.
-
-## 3. Build
-
-Give each workstream to one `principled-worker` Task with file paths, data shape, and success criteria. Parallel writers on separate files use `droid exec -m auto --auto medium --worktree <name>`. Review every diff. Verify each small, ordered commit before the next.
-
-## 4. Verify
-
-Run `prove-it-works` on the running app.
+1. **Inspect affected code.** Batch reads of the target modules, call sites, and adjacent tests to match existing repository patterns.
+2. **Keep the design minimal and repo-native.** Write the caller's view and core data shape first. Add no unsolicited public APIs, exports, or speculative wrapper layers, and never mirror private runtime or dependency internals. Use Spec mode only for non-trivial or cross-cutting designs (see [references/design-red-flags.md](references/design-red-flags.md) and [references/rationale-template.md](references/rationale-template.md) when needed).
+3. **Implement cleanly.** Make the smallest well-scoped diff that satisfies the requirement. Keep comments only for non-obvious reasons the code cannot show. For truly independent multi-file workstreams, delegate disjoint file scopes to `principled-worker` and review every diff.
+4. **Verify directly.** Add focused tests covering the new behavior and run the repository's own test suite after the final edit. If a check fails, fix the root cause and rerun.
+5. **Simplify before PR.** Review the full diff and cut unnecessary complexity or duplication before opening a PR (use Droid's built-in `simplify` on non-trivial diffs).
 
 ## Variants
 
-- **Prototype.** Build throwaway variants behind one switcher in a scratch directory outside the source tree. Use the lightest stack that shows the idea. Capture screenshots or timings for each variant using the surface picked by `prove-it-works`. Present the evidence and recommendation; label the prototype throwaway.
-- **Visual parity.** Capture a screenshot baseline of every component state before any change. Never edit the baseline or the harness to pass. Migrate one component at a time, shared pieces first. A component passes only at zero image diff against its baseline.
-
-## When validation fails
-
-Fix the cause and rerun `prove-it-works`. If the design itself is wrong, go back to Spec mode rather than patching around it.
+- **Prototype.** Build throwaway variants in a scratch directory outside the source tree and compare concrete evidence before committing.
+- **Visual parity.** Capture a baseline before editing, migrate one component at a time, and require zero visual diff against the baseline.
 
 ## Done when
 
-The reply covers what was built, the design choices and why, the four planning items, the `prove-it-works` evidence, and open decisions. A prototype reply has the variants, evidence, recommendation, and scratch path. A visual-parity reply has each component's diff result.
+Summarize what was built, key design choices, and the test suite verification outcome concisely without pasting full verbatim logs.

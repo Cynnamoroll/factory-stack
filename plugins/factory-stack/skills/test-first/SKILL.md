@@ -3,6 +3,7 @@ name: test-first
 description: "Use TDD or pin a regression: write a failing behavior test, make it pass, then refactor."
 license: MIT
 compatibility: droid
+disable-model-invocation: true
 ---
 
 # Test first
@@ -13,7 +14,7 @@ Before changing production code, make the intended behavior executable. Require 
 
 1. **Pin the behavior.** State the intended behavior, the current behavior, and the smallest observable case.
 2. **Pick the narrowest test.** Use the closest existing unit, component, or integration test for the path, without building a new harness just for this skill.
-3. **Write the test.** Drive the code through the interface its users touch. Derive the expected value from the requirement, not from a run of the code. See `engineering-principles` (test-behavior-not-implementation).
+3. **Write the test.** Drive the code through the interface its users touch. Derive the expected value from the requirement, not from a run of the code. Assert observable behavior rather than internal implementation details.
 4. **Watch it fail.** Run it. It must fail for the intended reason. If it passes, or fails for another reason, fix the test first.
 5. **Make it pass.** Write the smallest production change that satisfies the test.
 6. **Rerun.** The new test passes, and the nearby tests still pass.
