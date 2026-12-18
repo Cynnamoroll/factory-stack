@@ -3,6 +3,7 @@ name: prove-it-works
 description: "Verify a code change with real execution before declaring done. Use /review for diffs."
 license: MIT
 compatibility: droid
+disable-model-invocation: true
 ---
 
 # Prove it works

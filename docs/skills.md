@@ -2,7 +2,7 @@
 
 [Back to install and quick start](../README.md)
 
-Core workflow skills can be selected by Droid or invoked directly. **Slash only** means the skill runs only when explicitly invoked with `/skill-name`.
+`dev-workflow` applies automatically during coding sessions. **Slash only** means the skill runs only when explicitly invoked with `/skill-name`.
 
 ## Understand and change code
 
@@ -10,15 +10,15 @@ Core workflow skills can be selected by Droid or invoked directly. **Slash only*
 | --- | --- |
 | [`explain-how`](../plugins/factory-stack/skills/explain-how/SKILL.md) · Slash only | Trace how code works today. |
 | [`explain-why`](../plugins/factory-stack/skills/explain-why/SKILL.md) · Slash only | Find cited rationale, regression history, or postmortem evidence. |
-| [`build-feature`](../plugins/factory-stack/skills/build-feature/SKILL.md) | Plan, build, and verify a feature, prototype, or visual-parity change. |
-| [`fix-bug`](../plugins/factory-stack/skills/fix-bug/SKILL.md) | Reproduce a defect and verify the fix against the same repro. |
+| [`build-feature`](../plugins/factory-stack/skills/build-feature/SKILL.md) · Slash only | Plan, build, and verify a feature, prototype, or visual-parity change. |
+| [`fix-bug`](../plugins/factory-stack/skills/fix-bug/SKILL.md) · Slash only | Reproduce a defect and verify the fix against the same repro. |
 | [`test-first`](../plugins/factory-stack/skills/test-first/SKILL.md) · Slash only | Pin behavior with a failing test before fixing or refactoring. |
 
 ## Verify and review
 
 | Skill | Use it to… |
 | --- | --- |
-| [`prove-it-works`](../plugins/factory-stack/skills/prove-it-works/SKILL.md) | Verify a change with real execution before declaring it done. |
+| [`prove-it-works`](../plugins/factory-stack/skills/prove-it-works/SKILL.md) · Slash only | Verify a change with real execution before declaring it done. |
 | [`check-blast-radius`](../plugins/factory-stack/skills/check-blast-radius/SKILL.md) · Slash only | Reproduce fallout outside the changed code. |
 | [`add-guardrail`](../plugins/factory-stack/skills/add-guardrail/SKILL.md) · Slash only | Turn a recurring mistake into an enforced check or rule. |
 

@@ -3,6 +3,7 @@ name: fix-bug
 description: "Reproduce a defect, fix its root cause with a focused regression test, and verify with the repository test suite."
 license: MIT
 compatibility: droid
+disable-model-invocation: true
 ---
 
 # Fix bug

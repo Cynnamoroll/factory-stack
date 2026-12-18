@@ -3,6 +3,7 @@ name: build-feature
 description: "Design, implement, and verify a feature or behavioral change cleanly using the repository's own conventions and test suite."
 license: MIT
 compatibility: droid
+disable-model-invocation: true
 ---
 
 # Build feature
