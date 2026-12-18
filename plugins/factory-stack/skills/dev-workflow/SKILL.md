@@ -20,7 +20,7 @@ Session rules. Keep repository commands and conventions in `AGENTS.md`.
 
 - Proceed without asking on reversible work: edits, local commits, test runs, branches, worktrees.
 - Always stop for irreversible actions: force-push to a shared branch, deploys, deleting data, messages to customers or teammates.
-- "Don't stop", "run until done", or "I'm stepping away" means keep going. For a long handoff, the user runs `/unattended-run`.
+- "Don't stop", "run until done", or "I'm stepping away" means keep going.
 - No is a valid answer. When asked whether to do something, give your real judgment, including "this does not earn its place."
 
 ## Fan-out

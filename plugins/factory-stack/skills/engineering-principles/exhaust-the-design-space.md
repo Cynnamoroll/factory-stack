@@ -4,4 +4,4 @@ Apply when facing a novel UI interaction or architectural decision with no prece
 
 It also applies to product design decisions where user experience depends on feel, not logic.
 
-Build the variants as throwaway prototypes behind one switcher, as `build-feature` describes. For competing implementations of production code, run `/race-worktrees`.
+Build the variants as throwaway prototypes behind one switcher, as `build-feature` describes.

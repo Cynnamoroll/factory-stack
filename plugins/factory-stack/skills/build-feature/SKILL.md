@@ -13,7 +13,6 @@ Own the design and review. Delegate implementation.
 
 1. Run `explain-how` on the affected subsystem.
 2. Enter Spec mode. Write the caller's view first (the call sites or user steps), then the data shape and its organizing structure (`engineering-principles`, model-the-domain), then the plan. Screen the shape against [references/design-red-flags.md](references/design-red-flags.md). For a contested or cross-cutting design, write the rationale with [references/rationale-template.md](references/rationale-template.md). Exit Spec mode for approval.
-3. If the shape has several valid forms and the choice matters, run `/race-worktrees` instead of picking one by feel.
 
 ## 2. Plan the work
 
@@ -30,7 +29,7 @@ Give each workstream to one `principled-worker` Task with file paths, data shape
 
 ## 4. Verify
 
-Run `prove-it-works` on the running app. If the design was contested, run `adversarial-review` before shipping.
+Run `prove-it-works` on the running app.
 
 ## Variants
 

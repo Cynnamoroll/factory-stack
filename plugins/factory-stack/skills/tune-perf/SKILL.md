@@ -37,7 +37,7 @@ For each hypothesis, name the mechanism ("defer X off startup because it blocks 
 
 When several independent hypotheses are live, run them in parallel as `droid exec -m auto --auto medium --worktree perf-<n>` and measure each in its own worktree.
 
-On a plateau, change category or combine near-misses before stopping. Correctness and simplicity outrank the number. For an unattended climb, start it with `/unattended-run`.
+On a plateau, change category or combine near-misses before stopping. Correctness and simplicity outrank the number.
 
 ## 5. Stop
 

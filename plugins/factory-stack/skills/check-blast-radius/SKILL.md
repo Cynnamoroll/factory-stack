@@ -1,6 +1,6 @@
 ---
 name: check-blast-radius
-description: "Find and reproduce breakage outside the diff. Use adversarial-review for failures in the changed code."
+description: "Find and reproduce breakage outside the diff. Use /review for routine diff review."
 license: MIT
 compatibility: droid
 ---
@@ -26,8 +26,6 @@ Take each safety fact as far down this list as is cheap. Report where it stopped
 3. **Look where search stops.** Issue `explorer` Tasks in one message, one per outside surface. Typical surfaces are the pinned version and local patches of a dependency you call, timing (teardown, async ordering, retries), serialized data (API responses, DB columns, wire formats, another language reading the same bytes), feature flags, and code several hops downstream.
 4. **Grade each risk.** Give it a real likelihood and a real cost. Keep the confirmed risks. List the checked-and-cleared ones separately. Cite a real `file:line`. A search that finds nothing is an answer. Never invent a caller or an API.
 5. **Prove it.** Write a script or test that runs the real code against the safety fact or the worst risk, run it, and paste the output. Put a throwaway probe under `/tmp/`. Add a test to the repo only when it is worth keeping as a regression test, and say so.
-
-For a large or wide change, run `adversarial-review` on the diff too.
 
 ## Done when
 

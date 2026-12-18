@@ -1,6 +1,6 @@
 ---
 name: ship-pr
-description: "Verify isolated PR branches, simplify their diffs, and open pull requests."
+description: "Verify PR branches in the checkout, simplify diffs, check maintainer burden, and open pull requests."
 license: MIT
 compatibility: droid
 disable-model-invocation: true
@@ -8,7 +8,7 @@ disable-model-invocation: true
 
 # Ship PR
 
-Open cleaned-up PRs, independently verified and described in one minute of reading.
+Open cleaned-up PRs, verified in the checkout and described in one minute of reading.
 
 ## 1. Shape the commits
 
@@ -16,24 +16,24 @@ Rebase into small, ordered commits. Each future PR lands on its own and the orde
 
 A stack is a chain of base branches. The bottom PR targets the default branch, and each child targets its parent's branch.
 
-## 2. Verify each PR independently
+## 2. Verify in the checkout
 
-Verify each PR branch in a fresh run and worktree, separate from its author:
+Verify each PR branch directly in the checkout by running the target repository's own test suite (or `prove-it-works` when uncovered behavior needs a live check). CI and bot approval cannot replace local verification. `FAIL`, `BLOCKED`, or a missing required check stops that PR; return the finding or blocker.
 
-```sh
-droid exec -m auto --auto medium --worktree "verify-<branch>" -o json \
-	"Check out <branch> in this worktree. Verify <base>..<branch> with /prove-it-works. Return commit, verdict, and evidence paths or blocker."
-```
+Record the verified commit. After a rebase or edit, compare `git diff <base>...<verdict-sha> | git patch-id --stable` with the current head's patch ID. Reverify if they differ.
 
-Parallelize only independent app instances, accounts, and input surfaces. Worktrees do not isolate desktop focus. CI and bot approval cannot replace a user-path run. `FAIL`, `BLOCKED`, or a missing required artifact stops that PR; return the finding or blocker.
+## 3. Clean the diff and check maintainer burden
 
-Record the verified commit. After a rebase, compare `git diff <base>...<verdict-sha> | git patch-id --stable` with the current head's patch ID. Reverify if they differ.
+Run Droid's built-in `simplify` skill on each PR's diff and apply the fixes that hold up.
 
-If `droid exec` fails on authentication, ask the user to export `FACTORY_API_KEY` in their shell. Never write a key to a file.
+Verify minimal maintainer burden before opening the PR:
 
-## 3. Clean the diff
+- No unsolicited public APIs or speculative abstractions.
+- No mirroring private internals.
+- No comments that narrate steps; keep comments only for non-obvious reasons.
+- Minimal change necessary to solve the task.
 
-Run Droid's built-in `simplify` skill on each PR's diff and apply the fixes that hold up. Remove comments that narrate steps. Rerun `prove-it-works` if `simplify` changed behavior-bearing code.
+Rerun the test suite (or `prove-it-works`) if cleanup changed behavior-bearing code.
 
 ## 4. Write the PR
 
@@ -56,4 +56,4 @@ Then read it back with `gh pr view <number>`.
 
 ## Done when
 
-Every PR opened has a PASS or PASS+NOTES verdict whose patch ID matches its head, `simplify` ran on its diff, and the reply lists each PR as a full `https://github.com/<owner>/<repo>/pull/<number>` URL with its verdict. Opening a PR does not start a watch. The user runs `/watch-pr` when the stack is complete. Remove the `verify-*` worktrees when done.
+Every PR opened has a PASS or PASS+NOTES verdict whose patch ID matches its head, `simplify` and the maintainer-burden check ran on its diff, and the reply lists each PR as a full `https://github.com/<owner>/<repo>/pull/<number>` URL with its verdict. Opening a PR does not start a watch. The user runs `/watch-pr` when the stack is complete.
