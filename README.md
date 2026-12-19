@@ -1,6 +1,6 @@
 # factory-stack
 
-26 skills and a custom droid for Factory's Droid CLI. Use them to understand code, fix bugs, verify behavior in the real app, and prepare pull requests.
+9 model-invocable skills and 1 custom droid for Factory's Droid CLI. A lean, Factory-native engineering stack with zero overlap with Factory's built-in skills (`review`, `simplify`, `fix-pull-request`, `session-navigation`, `droid-control`, `autoresearch`, and Spec mode).
 
 ## Install
 
@@ -15,34 +15,15 @@ Start a new Droid session and run `/skills`. Use `--scope project` to install fo
 
 ## Start with a task
 
-| I want to… | Try |
+| I want to... | Try |
 | --- | --- |
 | Understand unfamiliar code | `/explain-how the auth flow` |
 | Find out why a decision was made | `/explain-why login retries were added` |
-| Reproduce, fix, and verify a bug | `/fix-bug the login timeout` |
-| Verify a change on the real user path | `/prove-it-works saving a draft survives reload` |
-| Set up project QA on e2e | `/setup-e2e-qa` |
-| Run standalone QA with screenshots | `/e2e-qa save a draft and capture before and after screenshots` |
+| Audit breakage outside a diff | `/check-blast-radius the session parser refactor` |
+| Vet a benchmark or speedup claim | `/vet-measurement export is 30% faster` |
 | Open a verified pull request | `/ship-pr` |
 
-Droid can also pick most skills from a natural-language request. See the [full skill catalog](docs/skills.md) for every skill, optional tools, and which commands require explicit invocation.
-
-## Set up e2e QA
-
-`e2e-qa` drives real apps with [e2e](https://github.com/e2e-inc/e2e) on web, iOS, Android, and native macOS. It uses Droid's built-in `tuistory` for terminal apps and `agent-browser` for the Factory browser pane and Electron renderers. Windows and Linux native desktop apps are out of scope.
-
-Start Droid from the app project. The plugin registers `e2e` in `/mcp` and resolves the runner offline without installing it. If prerequisites are missing, Droid asks for approval, then installs and verifies them and continues the task. See [e2e setup](plugins/factory-stack/skills/e2e-qa/references/e2e-setup.md) for prerequisites.
-
-### Project QA
-
-Run `/setup-e2e-qa` in the app project. It analyzes the codebase, asks about environments, personas, and flows, and generates:
-
-- a `qa` orchestrator skill, run with `/qa`
-- one `qa-<app>` flow menu per app
-- `.factory/skills/qa/config.yaml` and `.factory/skills/qa/e2e.yaml`, which maps each flow to an e2e test or a live drive
-- an optional GitHub Actions or GitLab CI job that posts one report per pull request
-
-Every interactive flow runs through `e2e-qa`. Use `/setup-e2e-qa` instead of Droid's built-in `/install-qa`, whose generated skills use a different driver. Rerun `/setup-e2e-qa` when personas, environments, or CI change, and use `maintain-qa-skills` when features change. `prove-it-works` also runs the matching `qa-<app>` flows.
+All 9 skills are model-invocable: Droid loads them automatically only when their trigger matches, or you can invoke any of them directly with `/<skill>`. See the [full skill catalog](docs/skills.md) for all 9 skills, built-in counterparts, and the `principled-worker` custom droid.
 
 ## Update
 
@@ -55,6 +36,6 @@ Use the same marketplace name and scope you installed with. Start a new Droid se
 
 ## Contribute
 
-Follow [Factory's skills guide](https://docs.factory.com/harness/skills). Keep each skill's trigger distinct and its completion criteria checkable. Do not duplicate a skill Droid ships built in (see `/skills`, **Built-in** tab); call it from your skill and add a "use X for Y" boundary to the description instead. Update the [catalog](docs/skills.md) when a skill is added or its purpose changes.
+Follow [Factory's skills guide](https://docs.factory.com/harness/skills). Keep each skill's trigger distinct and its completion criteria checkable. Do not duplicate a skill Droid ships built in (see `/skills`, **Built-in** tab); defer to it and state the boundary in the description instead. Update the [catalog](docs/skills.md) when a skill is added or its purpose changes.
 
 [MIT License](LICENSE)

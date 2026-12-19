@@ -1,9 +1,8 @@
 ---
 name: add-guardrail
-description: "Turn a repeated mistake into an enforced check, hook, permission rule, or last-resort instruction."
+description: "Convert a recurring mistake class into an enforced check (types, lint, CI, hook, permission rule, or AGENTS.md last). Use only when asked to prevent repeated mistakes structurally."
 license: MIT
 compatibility: droid
-disable-model-invocation: true
 ---
 
 # Add guardrail

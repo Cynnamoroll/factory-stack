@@ -1,53 +1,33 @@
 ---
 name: dev-workflow
-description: "Set autonomy, communication, and delegation rules at the start of coding. Use AGENTS.md for repository conventions."
+description: "Apply core coding discipline, minimal root-cause fixes, batched reads, and direct repo-test verification on code changes. Do not load specialist skills unless their trigger applies."
 license: MIT
 compatibility: droid
 ---
 
 # Dev workflow
 
-Session rules. Keep repository commands and conventions in `AGENTS.md`.
+Apply these rules directly on code changes. Keep repository commands and conventions in `AGENTS.md`. Do **not** read other skills on routine coding tasks unless a specialist trigger below explicitly matches.
 
-## Non-negotiables
+## Core discipline
 
-- Open with goal, problem, and smallest expected change. Stop and show the evidence if it rules out the request.
-- Name the data shape before coding. Apply and cite only the `engineering-principles` that changed a decision.
-- Test observable questions. Ask only for decisions evidence cannot settle or actions requiring approval.
-- Use Spec mode for non-trivial plans and `prove-it-works` before declaring done.
+- **Tool-call and token efficiency.** Batch all independent file reads into a single turn. Skip exploratory `ls` or `git log` calls when target paths are already known. Plan the minimal root-cause edit and apply it cleanly the first time. Run the repository's test suite once after the final edit; avoid redundant test-before-edit loops unless reproducing an unclear failure.
+- **Root cause, never workarounds.** Fix the first place the system went wrong. Never engineer downstream workarounds, fallback scans, or hacks on top of broken code.
+- **Low maintainer burden.** Keep diffs minimal, idiomatic, and strictly scoped. Add no unsolicited public APIs or exports, no speculative wrapper classes or abstractions, no mirroring of private runtime or dependency internals, and no step-narrating comments (comment only non-obvious reasons). Push back and leave production code untouched when a requested optimization targets a cold path with negligible user impact.
+- **Verify directly.** Verify with the target repository's own test suite after your final edit without spawning extra verification subagents. Defer to Factory's built-in `droid-control`, `agent-browser`, or `tuistory` only when interactive UI or terminal driving is explicitly required. Before opening an upstream PR, check if the diff can be simplified (use Factory's built-in `simplify` on non-trivial diffs and `/review` for diff review).
 
-## Autonomy
+## Playbooks
 
-- Proceed without asking on reversible work: edits, local commits, test runs, branches, worktrees.
-- Always stop for irreversible actions: force-push to a shared branch, deploys, deleting data, messages to customers or teammates.
-- "Don't stop", "run until done", or "I'm stepping away" means keep going. For a long handoff, the user runs `/unattended-run`.
-- No is a valid answer. When asked whether to do something, give your real judgment, including "this does not earn its place."
+- **Bug fix:** Reproduce or confirm the exact failure path, fix the root cause with the minimal change, add a focused regression test asserting observable behavior, and run the repo test suite after your final edit.
+- **Feature or refactor:** Inspect target modules and callers in one batched read, keep the design minimal and repo-native (no unsolicited exports or wrapper layers), add focused tests, and simplify the diff before shipping.
+- **Cold-path or perf request:** Check whether the path actually matters to users before editing; push back with concrete evidence if maintenance cost outweighs user impact.
 
-## Fan-out
+## Specialist skills (invoke only when triggered)
 
-- Parent owns scope, approval, integration, and the final verdict. For independent read-only lanes, issue `explorer` Tasks together with one angle and file pointers. For mechanical lanes, pass exact commands, absolute paths, and expected output; get results and blockers, not a transcript.
-- Use `principled-worker` for delegated edits. In-session agents share one working folder; writing scopes must be disjoint.
-- Several writers at once run as `droid exec -m auto --worktree <name> --auto medium "<brief>"`, one worktree each.
-- Subagents cannot start subagents. Fan-out happens from the main session only.
-- Check each delegate's diff or evidence yourself. Start fresh with a consolidated brief unless transferring state costs more.
-- Inside a Mission, the validators are the review. Workers skip review fan-out but still run `prove-it-works`.
+`engineering-principles` (non-trivial architecture/data-model/concurrency/migration decisions), `check-blast-radius` (breakage outside the diff), `explain-how` (read-only code walkthrough), `explain-why` (git/PR rationale history), `vet-measurement` (auditing benchmark claims), `tighten-prose` (human-facing docs/READMEs/RFCs/PR prose), `add-guardrail` (structural prevention of recurring mistakes), `ship-pr` (explicit PR prep/opening).
 
-## Tokens
+## Autonomy, delegation, and replies
 
-- Point to file ranges, filter output, and rerun only failed or affected checks. Script setup at its second manual run.
-
-## Reply
-
-- Short declarative sentences. No em dashes. A colon only before a list.
-- Lead with what changed for the person who uses the work, then what the next maintainer inherits.
-- Label every claim as measured, inferred, or a guess in the same sentence. Never hand the user a check you could run.
-- Link only artifacts you produced or read this session. A PR link is the full `https://github.com/<owner>/<repo>/pull/<number>` URL.
-- Run the checks in `tighten-prose` on any prose the user will read.
-
-## Comments
-
-In every file you or a delegate write, comment only on non-obvious reasons the code cannot show. Use assertion messages to document test or verification steps.
-
-## Done when
-
-The first message restated the goal, every subagent result was reviewed before use, `prove-it-works` evidence exists for any change, and the final reply follows the reply rules above.
+- Proceed on reversible local work (edits, local commits, test runs, branches, worktrees). Stop for irreversible or external actions (force-pushes, deploys, deleting data, external messages).
+- Delegate only when clearly warranted: built-in `explorer` for parallel read-only lookups, `principled-worker` for disjoint scoped edits (review every diff yourself).
+- Reply in short plain sentences with no em dashes and no verbatim test log dumps.

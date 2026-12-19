@@ -1,6 +1,6 @@
 ---
 name: explain-how
-description: "Explain how current code works, with citations. Use explain-why for history or rationale."
+description: "Trace and explain how existing code or a subsystem works today with file:line citations. Use only for read-only explanation requests; use explain-why for history or rationale."
 license: MIT
 compatibility: droid
 allowed-tools:
