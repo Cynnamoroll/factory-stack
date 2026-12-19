@@ -3,6 +3,7 @@ name: dev-workflow
 description: "Apply core coding discipline, minimal root-cause fixes, batched reads, and direct repo-test verification on code changes. Do not load specialist skills unless their trigger applies."
 license: MIT
 compatibility: droid
+acp-default: true
 ---
 
 # Dev workflow
@@ -28,6 +29,6 @@ Apply these rules directly on code changes. Keep repository commands and convent
 
 ## Autonomy, delegation, and replies
 
-- Proceed on reversible local work (edits, local commits, test runs, branches, worktrees). Stop for irreversible or external actions (force-pushes, deploys, deleting data, external messages).
+- Proceed on reversible local work (edits, local test runs, and local commits or branches when running natively in Droid; when running inside an edit-only external ACP harness, leave edits in the working tree for Droid to review and commit). Stop for irreversible or external actions (force-pushes, deploys, deleting data, external messages).
 - Delegate only when clearly warranted: built-in `explorer` for parallel read-only lookups, `principled-worker` for disjoint scoped edits (review every diff yourself).
 - Reply in short plain sentences with no em dashes and no verbatim test log dumps.
