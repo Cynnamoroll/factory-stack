@@ -1,36 +1,37 @@
 ---
 name: engineering-principles
-description: "Design and code-review checklist covering minimal scope, root-cause fixes, maintainer burden, and direct verification."
+description: "Apply engineering design principles to non-trivial architecture, data-modeling, API-boundary, concurrency, or migration decisions. Do not load for small localized edits or simple bug fixes."
 license: MIT
 compatibility: droid
-disable-model-invocation: true
 ---
 
 # Engineering principles
 
-Apply this checklist to design, implementation, and review decisions.
+Apply these principles to non-trivial architecture, data-modeling, API-boundary, concurrency, migration, and code-review decisions.
 
-## Scope and design
+## Design and domain modeling
 
-- **Minimal change necessary.** Solve the stated problem with the smallest clean diff. Bias toward deleting dead weight before adding layers.
-- **No unsolicited public APIs or speculative abstractions.** Do not add new exports, flags, hooks, or wrapper layers that were not requested.
-- **Never mirror private internals.** Do not copy or depend on private runtime, framework, or dependency internals that can break across upgrades.
-- **Model the domain cleanly.** Put invariants in types and data structures rather than scattering defensive checks. Validate at boundaries and trust internal types.
-- **Push back on cold-path micro-optimizations.** If a requested optimization targets a cold path with negligible user-visible impact and adds maintenance cost, say so and leave production code untouched.
+- **Minimal change and subtract first.** Solve the stated problem with the smallest clean diff; remove dead weight before adding layers.
+- **Model the domain; make illegal states unrepresentable.** Encode state transitions and invariants in discriminated types and data structures instead of boolean flag soup or scattered defensive checks.
+- **Boundary discipline.** Parse and validate external or untrusted data at system boundaries into typed internal shapes; trust internal types inside.
+- **Avoid design red flags.** Reject shallow modules (big interface hiding little), information leakage across modules, pass-through wrappers, split state ownership (give each piece of state one owner), and importable internals.
+- **Caller-first shape and redesign from first principles.** Settle caller usage and core data shape before writing logic; when a new requirement breaks an existing shape, redesign cleanly instead of bolting on special cases.
+- **No unsolicited public APIs or private-internal mirroring.** Never add unrequested exports, flags, or hooks, and never depend on private runtime or dependency internals.
 
-## Debugging and quality
+## Migrations, concurrency, and state
 
-- **Fix root causes, not symptoms.** Repair the first place the system went wrong. Never engineer downstream workarounds or hacks on top of broken code.
-- **Question repeated failures.** If two fixes sharing one premise fail the same check, test the premise before trying a third fix.
-- **Minimize reader load.** Keep code direct and idiomatic. Comment only on non-obvious reasons the code cannot show; never add comments that narrate steps.
-- **Simplify before shipping.** Re-read the full diff and cut unnecessary complexity or duplication before opening a PR.
+- **Migrate callers, then delete legacy APIs.** Keep one supported way per task; migrate all callers and remove the old API in the same wave so agents do not copy dead patterns.
+- **Separate before serializing shared state.** When concurrent writers share a file, branch, or key, remove the sharing first before adding locks or queues.
+- **Make operations idempotent.** Design commands, retries, and recovery paths to converge cleanly on one end state amid partial failures.
 
-## Verification
+## Debugging, quality, and verification
 
-- **Verify directly with the repository's own test suite.** Run the real project tests covering the changed behavior after the final edit.
-- **Test observable behavior.** Assert what callers and users observe rather than internal implementation details.
-- **Check real numbers.** Do not report performance claims without measuring a reproducible workload and naming the limiter.
+- **Fix root causes, never workarounds.** Repair the first place the system went wrong; never add downstream hacks or fallback scans.
+- **Attack the premise after two failures.** If two fixes sharing one premise fail the same check, question and test the premise before attempting a third fix.
+- **Push back on cold-path micro-optimizations.** Leave production code untouched when maintenance cost outweighs user-visible impact.
+- **Minimize reader load and simplify before shipping.** Keep code direct and idiomatic; comment only non-obvious reasons (never narrate steps); simplify the full diff before opening a PR.
+- **Verify observable behavior directly.** Run the repository's own test suite asserting what callers observe, and name the real limiter behind any performance claim.
 
 ## Done when
 
-Every non-trivial design or review choice is backed by a concrete principle above, and all changed behavior is verified directly.
+Every non-trivial architectural or review choice reflects these principles, design red flags are resolved, and behavior is verified directly.

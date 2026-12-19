@@ -1,9 +1,8 @@
 ---
 name: check-blast-radius
-description: "Find and reproduce breakage outside the diff. Use /review for routine diff review."
+description: "Audit and prove what a change could break outside the edited files (callers, contracts, serialized formats, downstream dependencies). Use only for cross-boundary impact audits; use built-in /review for bugs inside the diff."
 license: MIT
 compatibility: droid
-disable-model-invocation: true
 ---
 
 # Check blast radius

@@ -1,9 +1,8 @@
 ---
 name: tighten-prose
-description: "Cut filler and stock phrasing from docs, PRs, commits, or comments. Use simplify for code."
+description: "Cut AI filler, em dashes, and stock phrasing from human-facing docs, READMEs, RFCs, PR descriptions, or commit messages. Use only when editing documentation or long-form prose; use built-in simplify for code."
 license: MIT
 compatibility: droid
-disable-model-invocation: true
 ---
 
 # Tighten prose

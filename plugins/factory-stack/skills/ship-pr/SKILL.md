@@ -1,9 +1,8 @@
 ---
 name: ship-pr
-description: "Verify PR branches in the checkout, simplify diffs, check maintainer burden, and open pull requests."
+description: "Prepare and open a clean pull request or PR stack: shape commits, verify with repo tests, run built-in simplify and maintainer-burden checks, and write a concise PR body. Use only when asked to open or ship a PR; use built-in fix-pull-request for already-open PRs."
 license: MIT
 compatibility: droid
-disable-model-invocation: true
 ---
 
 # Ship PR
@@ -18,7 +17,7 @@ A stack is a chain of base branches. The bottom PR targets the default branch, a
 
 ## 2. Verify in the checkout
 
-Verify each PR branch directly in the checkout by running the target repository's own test suite (or `prove-it-works` when uncovered behavior needs a live check). CI and bot approval cannot replace local verification. `FAIL`, `BLOCKED`, or a missing required check stops that PR; return the finding or blocker.
+Verify each PR branch directly in the checkout by running the target repository's own test suite (or Factory's built-in `droid-control`, `agent-browser`, or `tuistory` only when an uncovered interactive UI or TUI claim requires live verification). CI and bot approval cannot replace local verification. `FAIL`, `BLOCKED`, or a missing required check stops that PR; return the finding or blocker.
 
 Record the verified commit. After a rebase or edit, compare `git diff <base>...<verdict-sha> | git patch-id --stable` with the current head's patch ID. Reverify if they differ.
 
@@ -34,7 +33,7 @@ Verify minimal maintainer burden before opening the PR:
 - Minimal change necessary to solve the task.
 - Root cause fixed directly; no downstream workarounds or hacks.
 
-Rerun the test suite (or `prove-it-works`) if cleanup changed behavior-bearing code.
+Rerun the repository's test suite if `simplify` or cleanup changed behavior-bearing code.
 
 ## 4. Write the PR
 
@@ -57,4 +56,4 @@ Then read it back with `gh pr view <number>`.
 
 ## Done when
 
-Every PR opened has a PASS or PASS+NOTES verdict whose patch ID matches its head, `simplify` and the maintainer-burden check ran on its diff, and the reply lists each PR as a full `https://github.com/<owner>/<repo>/pull/<number>` URL with its verdict. Opening a PR does not start a watch. The user runs `/watch-pr` when the stack is complete.
+Every PR opened has a PASS or PASS+NOTES verdict whose patch ID matches its head, `simplify` and the maintainer-burden check ran on its diff, and the reply lists each PR as a full `https://github.com/<owner>/<repo>/pull/<number>` URL with its verdict. Use Factory's built-in `fix-pull-request` if CI or review comments arise after the PR is open.

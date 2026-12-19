@@ -1,6 +1,6 @@
 {
   "name": "factory-stack",
-  "description": "Skills and one custom droid for Droid: session rules, engineering principles, code explanation, review, verification, performance, and pull request workflows.",
+  "description": "9 model-invocable skills and 1 custom droid for Droid: core coding discipline, engineering design principles, code explanation, blast-radius audits, benchmark vetting, guardrails, prose tightening, and PR shipping.",
   "version": "0.1.0",
   "author": {
     "name": "Cynthia Toporowski"

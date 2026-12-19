@@ -1,6 +1,6 @@
 # factory-stack
 
-17 skills and a custom droid for Factory's Droid CLI. Use them to understand code, fix bugs, verify behavior, and prepare pull requests.
+9 model-invocable skills and 1 custom droid for Factory's Droid CLI. A lean, Factory-native engineering stack with zero overlap with Factory's built-in skills (`review`, `simplify`, `fix-pull-request`, `session-navigation`, `droid-control`, `autoresearch`, and Spec mode).
 
 ## Install
 
@@ -15,15 +15,15 @@ Start a new Droid session and run `/skills`. Use `--scope project` to install fo
 
 ## Start with a task
 
-| I want to… | Try |
+| I want to... | Try |
 | --- | --- |
 | Understand unfamiliar code | `/explain-how the auth flow` |
 | Find out why a decision was made | `/explain-why login retries were added` |
-| Reproduce, fix, and verify a bug | `/fix-bug the login timeout` |
-| Verify a change with real execution | `/prove-it-works saving a draft survives reload` |
+| Audit breakage outside a diff | `/check-blast-radius the session parser refactor` |
+| Vet a benchmark or speedup claim | `/vet-measurement export is 30% faster` |
 | Open a verified pull request | `/ship-pr` |
 
-`dev-workflow` applies automatically during coding sessions, while the other workflows are invoked with `/<skill>`. See the [full skill catalog](docs/skills.md) for all 17 skills, optional tools, and invocation modes.
+All 9 skills are model-invocable: Droid loads them automatically only when their trigger matches, or you can invoke any of them directly with `/<skill>`. See the [full skill catalog](docs/skills.md) for all 9 skills, built-in counterparts, and the `principled-worker` custom droid.
 
 ## Update
 
@@ -36,6 +36,6 @@ Use the same marketplace name and scope you installed with. Start a new Droid se
 
 ## Contribute
 
-Follow [Factory's skills guide](https://docs.factory.com/harness/skills). Keep each skill's trigger distinct and its completion criteria checkable. Do not duplicate a skill Droid ships built in (see `/skills`, **Built-in** tab); call it from your skill and add a "use X for Y" boundary to the description instead. Update the [catalog](docs/skills.md) when a skill is added or its purpose changes.
+Follow [Factory's skills guide](https://docs.factory.com/harness/skills). Keep each skill's trigger distinct and its completion criteria checkable. Do not duplicate a skill Droid ships built in (see `/skills`, **Built-in** tab); defer to it and state the boundary in the description instead. Update the [catalog](docs/skills.md) when a skill is added or its purpose changes.
 
 [MIT License](LICENSE)

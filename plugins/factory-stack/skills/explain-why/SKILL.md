@@ -1,9 +1,8 @@
 ---
 name: explain-why
-description: "Trace code rationale, regressions, and postmortems to cited records. Use explain-how for current behavior."
+description: "Investigate why code was built a certain way using git history, PRs, issues, and epistemic confidence tiers. Use only for rationale or regression-history questions; use explain-how for current behavior."
 license: MIT
 compatibility: droid
-disable-model-invocation: true
 ---
 
 # Explain why
