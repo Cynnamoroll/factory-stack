@@ -4,6 +4,8 @@
 
 All 9 skills are model-invocable. Droid loads a skill automatically only when its trigger applies, and you can also invoke any skill directly with `/<skill-name>`.
 
+If you use [`factory-external-acp`](https://github.com/Cynnamoroll/factory-external-acp), `dev-workflow` declares `acp-default: true` so it is forwarded automatically on turn 1 of external ACP turns, and any other skill in this catalog can be forwarded on demand via `skills`.
+
 Factory's built-in skills cover adjacent workflows with zero overlap: use `/review` for diff review, `simplify` for code cleanup, `fix-pull-request` for open PRs, `session-navigation` for past sessions, `droid-control` (plus `agent-browser` and `tuistory`) for interactive UI or terminal verification, `autoresearch` for hill-climbing a metric, and Spec mode for upfront task specification.
 
 ## Core discipline and design
