@@ -33,6 +33,14 @@ Verify minimal maintainer burden before opening the PR:
 - Minimal change necessary to solve the task.
 - Root cause fixed directly; no downstream workarounds or hacks.
 
+Run a pre-PR defect check on the diff:
+
+- **Async, locks, and siblings.** Generation or cancellation propagates into shared workers and `busy`/lock gates so stale work cannot overwrite state or block later calls; sibling consumers, defaults, and docs are updated together.
+- **Error honesty.** No empty `catch` blocks masking required-step failures or returning `ok: true` on failure; best-effort migrations and optional hooks are isolated so they cannot abort queues or unrelated work.
+- **Write and failure safety.** Read-modify-write paths preserve unknown fields, comments, and formatting; previews stay side-effect free; batch operations validate inputs upfront or roll back partial writes on error so malformed input, parse, or partial IO failures leave prior valid state intact with no partial outputs left behind.
+- **Canonical boundaries.** Path/URI containment never lexically collapses `..` before symlink or raw-segment validation and rejects unexpected query, fragment, userinfo, remote host, or port parts; empty/root, Unicode/escape/entity, and precedence edge cases are handled.
+- **Falsifiable tests.** Tests exercise real production code on failure, race, and boundary inputs without mocking the logic under test.
+
 Rerun the repository's test suite if `simplify` or cleanup changed behavior-bearing code.
 
 ## 4. Write the PR

@@ -8,27 +8,33 @@ acp-default: true
 
 # Dev workflow
 
-Apply these rules directly on code changes. Keep repository commands and conventions in `AGENTS.md`. Do **not** read other skills on routine coding tasks unless a specialist trigger below explicitly matches.
+Apply on code changes; repo commands live in `AGENTS.md`.
 
 ## Core discipline
 
-- **Tool-call and token efficiency.** Batch all independent file reads into a single turn. Skip exploratory `ls` or `git log` calls when target paths are already known. Plan the minimal root-cause edit and apply it cleanly the first time. Run the repository's test suite once after the final edit; avoid redundant test-before-edit loops unless reproducing an unclear failure.
-- **Root cause, never workarounds.** Fix the first place the system went wrong. Never engineer downstream workarounds, fallback scans, or hacks on top of broken code.
-- **Low maintainer burden.** Keep diffs minimal, idiomatic, and strictly scoped. Add no unsolicited public APIs or exports, no speculative wrapper classes or abstractions, no mirroring of private runtime or dependency internals, and no step-narrating comments (comment only non-obvious reasons). Push back and leave production code untouched when a requested optimization targets a cold path with negligible user impact.
-- **Verify directly.** Verify with the target repository's own test suite after your final edit without spawning extra verification subagents. Defer to Factory's built-in `droid-control`, `agent-browser`, or `tuistory` only when interactive UI or terminal driving is explicitly required. Before opening an upstream PR, check if the diff can be simplified (use Factory's built-in `simplify` on non-trivial diffs and `/review` for diff review).
+- **Batching and lean diffs.** Batch independent file reads (manifest/config, sources, sibling consumers, tests) in one parallel turn, and independent edits in one parallel turn. Run the direct test command (script body in `package.json` or config, avoiding broken wrapper fallbacks) once after the final edit, then stop immediately on pass. Skip pre-edit test loops and extra `ls`, `git log`, `git status`, or `git diff` calls. Keep total code/test diffs concise and proportional: patch only broken lines in place (no verbose helpers or multi-line rewrites). Keep new tests brief and high-signal: compact single-line assertions or one small table/loop in an existing test file, no sprawling boilerplate.
+- **Root cause, low burden.** Fix the first failure point; no workarounds, unsolicited exports, speculative wrappers, internal mirrors, or narrating comments (only non-obvious reasons).
+- **Verify directly.** No verification subagents (`droid-control`/`agent-browser`/`tuistory` for UI/TUI only). Use `simplify` on non-trivial diffs and `/review` for PRs.
+
+## Correctness invariants
+
+- **Async lifecycle and locks.** When newer work cancels/supersedes in-flight work, propagate generation/cancellation into shared workers and `busy`/lock gates so stale work never overwrites newer state or blocks later calls. Update sibling consumers, defaults, and docs together.
+- **Error honesty.** Never swallow required-step errors in empty `catch` blocks or report `ok: true` when a step failed; keep best-effort migrations and optional hooks from aborting unrelated work or queues.
+- **Write safety.** Preserve unknown fields, comments, and formatting on read-modify-write paths; keep previews side-effect free. Validate batch inputs upfront or roll back partial writes on error so prior valid state stays intact on malformed input, parse, or IO failure.
+- **Canonical boundaries.** For path/URI containment, never lexically collapse `..` (`resolve`/`normalize`) before resolving symlinks or validating raw segments; reject unexpected URI parts (fragment, query, userinfo, remote host, port) when only a path is valid. Check empty/root, Unicode/escape/entity, and precedence boundaries.
+- **Falsifiable tests.** Test real production paths on failure, race, and boundary inputs without mocking logic under test.
 
 ## Playbooks
 
-- **Bug fix:** Reproduce or confirm the exact failure path, fix the root cause with the minimal change, add a focused regression test asserting observable behavior, and run the repo test suite after your final edit.
-- **Feature or refactor:** Inspect target modules and callers in one batched read, keep the design minimal and repo-native (no unsolicited exports or wrapper layers), add focused tests, and simplify the diff before shipping.
-- **Cold-path or perf request:** Check whether the path actually matters to users before editing; push back with concrete evidence if maintenance cost outweighs user impact.
+- **Bug/feature:** Confirm path, patch minimally, add compact tests, verify once.
+- **Cold-path/perf:** Check user impact; push back if cost > benefit.
 
-## Specialist skills (invoke only when triggered)
+## Specialist skills
 
-`engineering-principles` (non-trivial architecture/data-model/concurrency/migration decisions), `check-blast-radius` (breakage outside the diff), `explain-how` (read-only code walkthrough), `explain-why` (git/PR rationale history), `vet-measurement` (auditing benchmark claims), `tighten-prose` (human-facing docs/READMEs/RFCs/PR prose), `add-guardrail` (structural prevention of recurring mistakes), `ship-pr` (explicit PR prep/opening).
+`engineering-principles` (design/concurrency), `check-blast-radius` (outside-diff), `explain-how` (walkthrough), `explain-why` (rationale), `vet-measurement` (benchmarks), `tighten-prose` (docs/PR), `add-guardrail` (recurring bugs), `ship-pr` (PRs).
 
-## Autonomy, delegation, and replies
+## Autonomy, delegation, replies
 
-- Proceed on reversible local work (edits, local test runs, and local commits or branches when running natively in Droid; when running inside an edit-only external ACP harness, leave edits in the working tree for Droid to review and commit). Stop for irreversible or external actions (force-pushes, deploys, deleting data, external messages).
-- Delegate only when clearly warranted: built-in `explorer` for parallel read-only lookups, `principled-worker` for disjoint scoped edits (review every diff yourself).
-- Reply in short plain sentences with no em dashes and no verbatim test log dumps.
+- Proceed on reversible local work (edits, tests; commits in Droid, unstaged in edit-only ACP). Stop for irreversible/external actions (force-push, deploy, deletes, external posts).
+- Delegate sparingly: `explorer` (read-only lookups), `principled-worker` (disjoint edits; review diffs).
+- Reply in short plain sentences, no em dashes, no verbatim test logs.
