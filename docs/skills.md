@@ -28,7 +28,7 @@ Factory's built-in skills cover adjacent workflows with zero overlap: use `/revi
 
 | Skill | Use it to... |
 | --- | --- |
-| [`ship-pr`](../plugins/factory-stack/skills/ship-pr/SKILL.md) | Shape commits, verify with repo tests, run built-in `simplify` and maintainer-burden checks, and open clean PRs. Use built-in `fix-pull-request` for already-open PRs. |
+| [`ship-pr`](../plugins/factory-stack/skills/ship-pr/SKILL.md) | Shape commits, run repo checks, built-in `/review` (or hostile diff audit), `simplify`, and maintainer-burden checks, and open clean PRs. Use built-in `fix-pull-request` for already-open PRs. |
 | [`add-guardrail`](../plugins/factory-stack/skills/add-guardrail/SKILL.md) | Convert a recurring mistake class into an enforced check (types, lint, CI, hook, permission rule, or `AGENTS.md` last). |
 | [`tighten-prose`](../plugins/factory-stack/skills/tighten-prose/SKILL.md) | Cut AI filler, em dashes, and stock phrasing from human-facing docs, READMEs, RFCs, PR descriptions, or commit messages. Use built-in `simplify` for code. |
 

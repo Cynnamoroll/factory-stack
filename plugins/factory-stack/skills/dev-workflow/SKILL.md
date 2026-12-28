@@ -12,7 +12,8 @@ Apply on code changes; repo commands live in `AGENTS.md`.
 
 ## Core discipline
 
-- **Batching and lean diffs.** Batch independent file reads (manifest/config, sources, sibling consumers, tests) in one parallel turn, and independent edits in one parallel turn. Run the direct test command (script body in `package.json` or config, avoiding broken wrapper fallbacks) once after the final edit, then stop immediately on pass. Skip pre-edit test loops and extra `ls`, `git log`, `git status`, or `git diff` calls. Keep total code/test diffs concise and proportional: patch only broken lines in place (no verbose helpers or multi-line rewrites). Keep new tests brief and high-signal: compact single-line assertions or one small table/loop in an existing test file, no sprawling boilerplate.
+- **Batching and lean diffs.** Batch independent reads (manifest/config, sources, sibling consumers, tests) and independent edits each in one parallel turn. Run the direct test command (script body in `package.json` or config, avoiding broken wrapper fallbacks) once after the final edit, then stop immediately on pass. Skip pre-edit test loops and extra `ls`, `git log`, `git status`, or `git diff` calls. Keep code/test diffs proportional: patch only broken lines in place (no verbose helpers or multi-line rewrites). Keep new tests brief: compact single-line assertions or a small table/loop in an existing test file, no boilerplate.
+- **Reuse existing helpers.** Search `utils/`, `helpers/`, and sibling modules in your initial parallel read/search pass; reuse repo utilities before writing new logic.
 - **Root cause, low burden.** Fix the first failure point; no workarounds, unsolicited exports, speculative wrappers, internal mirrors, or narrating comments (only non-obvious reasons).
 - **Verify directly.** No verification subagents (`droid-control`/`agent-browser`/`tuistory` for UI/TUI only). Use `simplify` on non-trivial diffs and `/review` for PRs.
 
