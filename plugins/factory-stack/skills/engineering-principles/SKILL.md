@@ -30,7 +30,7 @@ Apply these principles to non-trivial architecture, data-modeling, API-boundary,
 - **Fix root causes, never workarounds.** Repair the first place the system went wrong; never add downstream hacks or fallback scans.
 - **Attack the premise after two failures.** If two fixes sharing one premise fail the same check, question and test the premise before attempting a third fix.
 - **Push back on cold-path micro-optimizations.** Leave production code untouched when maintenance cost outweighs user-visible impact.
-- **Minimize reader load and simplify before shipping.** Keep code direct and idiomatic; comment only non-obvious reasons (never narrate steps); simplify the full diff before opening a PR.
+- **Minimize reader load and simplify before shipping.** Keep code direct and idiomatic; comment only non-obvious reasons (never narrate steps); before opening a PR or pushing PR upkeep commits, run built-in `/review` (or a hostile line-by-line diff audit), `simplify` on non-trivial diffs, and full local repo checks.
 - **Verify observable behavior directly.** Run the repository's own test suite asserting what callers observe, and name the real limiter behind any performance claim.
 
 ## Done when

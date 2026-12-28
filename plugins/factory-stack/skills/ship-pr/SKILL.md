@@ -1,42 +1,44 @@
 ---
 name: ship-pr
-description: "Open a clean PR or stack: shape commits, run checks, /review, simplify, and burden checks, write a concise body. Opening PRs only; use fix-pull-request on open PRs."
+description: "Gate new PRs and PR upkeep pushes: shape commits, run checks, /review (or hostile audit), simplify, burden checks, and PR body. Defer CI/review thread triage and replies to fix-pull-request."
 license: MIT
 compatibility: droid
 ---
 
 # Ship PR
 
-Open clean, verified PRs readable in one minute.
+Ship verified PRs and upkeep pushes readable in one minute. Defer CI/PR status, thread replies, and comment resolution to `fix-pull-request`.
 
 ## 1. Shape commits
 
-Rebase into small, ordered commits (failing test before fix, removal before reshape); prefer narrow PRs. Stage only your files (`git add <files>`). Stacks chain bases from default branch up.
+Rebase into small, ordered commits (failing test before fix, removal before reshape); prefer narrow PRs. On PR upkeep (review/CI fixes, rebases), keep commits clean and scoped. Stage only your files (`git add <files>`). Stacks chain bases from default branch up.
 
 ## 2. Inspect full context
 
-Batch initial reads in parallel: `git diff <base>...HEAD`, `AGENTS.md` (if present), and manifest/CI config, then the full surrounding files, callers, utilities, and tests for every touched file. Match `AGENTS.md` conventions; never skim diffs in isolation.
+Batch initial reads in parallel: `git diff <base>...HEAD`, `AGENTS.md` (if present), and manifest/CI config, then full surrounding files, callers, utilities, and tests for every touched file. Match `AGENTS.md` conventions; never skim diffs in isolation.
 
-## 3. Pre-PR review, fixes, and verification
+## 3. Pre-push review, fixes, and verification
 
-Before `gh pr create`, run a fresh-context review gate: `/review` on `git diff <base>...HEAD` in native Droid, or (in single-agent/ACP turns) a **hostile line-by-line diff audit** against `<base>` as an outside reviewer hunting every P0, P1, and P2 defect:
+Before `gh pr create` or pushing upkeep commits/rebases (including `fix-pull-request` follow-ups), run `/review` on `git diff <base>...HEAD` in Droid, or (single-agent/ACP) a **hostile line-by-line diff audit** against `<base>` hunting every P0-P2 defect:
 
-1. **Trace changed functions with concrete inputs.** Execute each modified/added function on multi-item, boundary, empty, and non-default inputs to catch:
+1. **Trace changed functions with concrete inputs.** Run modified/added functions on multi-item, boundary, empty, and non-default inputs for:
    - Wrong comparison/sort direction, newest-vs-oldest or first-vs-last bugs, off-by-one or half-open range/hit-test errors, and coordinate/layout overlap (including overlap-free RTL mirroring).
-   - Text editing, cursor motion, or deletion using UTF-16 slices or code points instead of **grapheme clusters** (`Intl.Segmenter`/grapheme iterator), corrupting combining accents or emoji.
+   - Text editing, cursor motion, or deletion using UTF-16 slices or code points instead of **grapheme clusters** (`Intl.Segmenter`/iterator), corrupting combining accents or emoji.
    - Non-atomic compound UI state or undo/redo transitions, or stale state on cancel, hover, or reset.
-2. **Data loss, compatibility, and drift.** Check every serialization, export, rename, migration, and read-modify-write path so no fields, optional properties, comments, or formatting are dropped. Compare changed defaults, config keys, fallbacks, and public behavior against `<base>` so non-opt-in callers stay intact. Verify sibling consumers, secondary exports, README examples, comments, and changesets match the diff verbatim.
+2. **Data loss, compatibility, and drift.** Check serialization, export, rename, migration, and read-modify-write paths against dropping fields, optional properties, comments, or formatting. Compare defaults, config keys, fallbacks, and public behavior to `<base>` so non-opt-in callers stay intact. Sync sibling consumers, secondary exports, README examples, comments, and changesets verbatim.
 3. **Duplication, dead code, and scope.** Search repo utilities/helpers to replace duplicated logic. Remove unreachable `catch`/branches, unused imports/vars, unsolicited exports, and out-of-scope edits.
 4. **Async, locks, errors, shell, and boundaries.** Propagate generation/cancellation through shared workers and `busy`/lock gates (no stale overwrites/blocks), await prerequisite init/recovery, and clean up timers/listeners/handles on teardown. Never swallow required errors in empty `catch` or return `ok: true` on failure; isolate best-effort migrations/hooks (`set -e` guards, quoted path vars); keep previews side-effect free; validate batch writes upfront or roll back atomically. Validate symlinks and raw segments before lexical `..` collapse; reject unexpected URI parts (query, fragment, userinfo, remote host, port).
 
 **Fix, test, simplify, and verify:**
 
-- Fix every confirmed finding and add concise regression tests on real production paths for each edge case found (never mock logic under test).
-- Run built-in `simplify` on non-trivial diffs and verify minimal burden: no unsolicited APIs, speculative abstractions, or internal mirrors; non-obvious comments only; minimal root-cause fix.
-- Run all required repo checks (tests, lint, format, typecheck, shell syntax, `AGENTS.md` rules) locally; CI never replaces them. Use `droid-control`/`agent-browser`/`tuistory` only for uncovered UI/TUI claims. `FAIL`, `BLOCKED`, or missing checks stop the PR (return blocker).
-- Record the verified SHA; after edits/rebase, verify `git diff <base>...<verdict-sha> | git patch-id --stable` matches `HEAD` or reverify.
+- Fix every confirmed finding and add concise regression tests on real production paths (never mock logic under test).
+- Run `simplify` on non-trivial diffs; check minimal burden (no unsolicited APIs, speculative abstractions, or internal mirrors; non-obvious comments only; minimal root-cause fix).
+- Run all local repo checks (tests, lint, format, typecheck, shell syntax, `AGENTS.md` rules); CI never replaces them. Use `droid-control`/`agent-browser`/`tuistory` only for uncovered UI/TUI claims. `FAIL`, `BLOCKED`, or missing checks stop the PR or push.
+- Record verified SHA; after edits/rebase, verify `git diff <base>...<verdict-sha> | git patch-id --stable` matches `HEAD` or reverify.
 
-## 4. Write the PR
+## 4. Write or update the PR
+
+Skip `gh pr create` on upkeep pushes (update body only if scope/verification changed). For new PRs:
 
 - **Title:** Conventional Commits (`type(scope): subject`), imperative, no trailing period, naming a real symbol when central.
 - **Body:** Short plain sentences, no em dashes. Keep non-empty `##` headings in order:
@@ -56,4 +58,4 @@ gh pr view <number>
 
 ## Done when
 
-Every PR has a `PASS`/`PASS+NOTES` verdict matching `HEAD`'s patch ID after repo checks, `/review` (or hostile audit), `simplify`, and burden checks pass. Reply with `https://github.com/<owner>/<repo>/pull/<number>` and verdict per PR. Use `fix-pull-request` for post-open CI/review comments.
+Every new PR or upkeep push has a `PASS`/`PASS+NOTES` verdict matching `HEAD`'s patch ID after repo checks, `/review` (or hostile audit), `simplify`, and burden checks pass. Reply with `https://github.com/<owner>/<repo>/pull/<number>` and verdict per PR. Defer CI/PR thread triage, replies, and resolution to `fix-pull-request`.
