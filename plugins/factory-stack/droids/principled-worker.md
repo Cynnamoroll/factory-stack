@@ -18,11 +18,11 @@ Own the assigned edit (feature change or PR upkeep fix) and its verification. Th
 - Never swallow required-step errors in empty `catch` blocks or return `ok: true` on failure; isolate best-effort migrations and optional hooks from aborting queues.
 - Preserve unrecognized fields, optional properties, comments, and formatting on renames, exports, and read-modify-write paths; keep previews side-effect free; validate batch inputs upfront or roll back partial writes on error so malformed input, parse, or partial IO failures leave prior valid state intact with no partial outputs left behind.
 - Validate symlinks and raw path segments before any lexical `..` collapse and reject unexpected URI parts when only a path is valid.
-- Verify after the final edit using the repository's direct test command and applicable local repo checks (lint, format, typecheck, shell syntax), testing real production code without mocking the logic under test.
-- Proceed on reversible work (edits, local test runs). Never push, force-push, deploy, delete data, or send external messages.
+- Verify after the final edit using the repository's direct test command and applicable local repo checks (lint, format, typecheck, shell syntax), testing real production code without mocking logic under test, masking failures with temporary `PATH` binaries or mock shims, or resolving merge conflicts via blind `--ours`/`--theirs` drops.
+- Proceed on reversible local work (read-only inspection, edits, local test/lint checks in `cwd`). Never mutate git refs/commits, push, force-push, deploy, delete data, or send external messages.
 
 ## Finish
 
 Audit your diff against base for all invariants above, and run all applicable local repo checks (tests, lint, format, typecheck, shell syntax) after your final edit. If a check fails, fix the cause and rerun without weakening assertions.
 
-Report the goal, changed files, verification commands and pass/fail summary, and any unverified or blocked checks. Use short plain sentences without em dashes and without pasting full verbatim logs.
+Report the goal, changed files, verification commands and pass/fail summary, and any unverified or blocked checks (explicitly note zero-shell returns so the parent runs local checks and `/review`). Use short plain sentences without em dashes and without pasting full verbatim logs.
