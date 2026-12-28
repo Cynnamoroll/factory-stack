@@ -12,7 +12,7 @@ Factory's built-in skills cover adjacent workflows with zero overlap: use `/revi
 
 | Skill | Use it to... |
 | --- | --- |
-| [`dev-workflow`](../plugins/factory-stack/skills/dev-workflow/SKILL.md) | Apply core coding discipline, helper reuse, minimal root-cause fixes, batched reads, direct repo checks, and a pre-push/PR upkeep adversarial review gate (built-in `/review` or hostile diff audit plus `simplify`) on code changes. |
+| [`dev-workflow`](../plugins/factory-stack/skills/dev-workflow/SKILL.md) | Apply core coding discipline, helper reuse, minimal root-cause fixes, batched reads, direct repo checks, merge/test integrity, and a pre-push/delegated-edit adversarial review gate (built-in `/review` or hostile diff audit plus `simplify`) on code changes. |
 | [`engineering-principles`](../plugins/factory-stack/skills/engineering-principles/SKILL.md) | Apply engineering design principles to non-trivial architecture, data-modeling, API-boundary, concurrency, or migration decisions. |
 
 ## Investigate and audit
@@ -28,7 +28,7 @@ Factory's built-in skills cover adjacent workflows with zero overlap: use `/revi
 
 | Skill | Use it to... |
 | --- | --- |
-| [`ship-pr`](../plugins/factory-stack/skills/ship-pr/SKILL.md) | Gate both new PRs/stacks and PR upkeep pushes (review fixes, CI fixes, rebases): shape commits, run all local repo checks, built-in `/review` (or hostile diff audit), `simplify`, and maintainer-burden checks, and write concise PR bodies. Defer CI/PR thread triage, replies, and comment resolution to built-in `fix-pull-request`. |
+| [`ship-pr`](../plugins/factory-stack/skills/ship-pr/SKILL.md) | Gate both new PRs/stacks and PR upkeep pushes (review fixes, CI fixes, merges, rebases): shape commits, preserve merge/test integrity, run all local repo checks, built-in `/review` (or hostile diff audit) including on delegated edits, `simplify`, and maintainer-burden checks, and write concise PR bodies. Defer CI/PR thread triage, replies, and comment resolution to built-in `fix-pull-request`. |
 | [`add-guardrail`](../plugins/factory-stack/skills/add-guardrail/SKILL.md) | Convert a recurring mistake class into an enforced check (types, lint, CI, hook, permission rule, or `AGENTS.md` last). |
 | [`tighten-prose`](../plugins/factory-stack/skills/tighten-prose/SKILL.md) | Cut AI filler, em dashes, and stock phrasing from human-facing docs, READMEs, RFCs, PR descriptions, or commit messages. Use built-in `simplify` for code. |
 
@@ -36,4 +36,4 @@ Factory's built-in skills cover adjacent workflows with zero overlap: use `/revi
 
 ## Custom droid
 
-[`principled-worker`](../plugins/factory-stack/droids/principled-worker.md) implements and verifies scoped feature edits and PR upkeep fixes under factory-stack's engineering, helper-reuse, and comment rules, auditing its diff against base and running all applicable local repo checks before reporting done. Use the built-in `explorer` for read-only lookups and `worker` for mechanical steps. The custom droid does not pin a model; it inherits the session's model. See [Factory's subagents guide](https://docs.factory.com/harness/subagents).
+[`principled-worker`](../plugins/factory-stack/droids/principled-worker.md) implements and verifies scoped feature edits and PR upkeep fixes under factory-stack's engineering, helper-reuse, and comment rules, auditing its diff against base and running all applicable local repo checks before reporting done (flagging any unverified checks for parent review). Use the built-in `explorer` for read-only lookups and `worker` for mechanical steps. The custom droid does not pin a model; it inherits the session's model. See [Factory's subagents guide](https://docs.factory.com/harness/subagents).
